@@ -15,7 +15,8 @@
 | [ADR 0006](adr/0006-unwrap-lisp-like-kaomoji-in-utf8.md) | `accepted` | UTF-8 版では、DDSKK のためだけに `(concat "...")` で包まない |
 | [ADR 0007](adr/0007-update-adr-guard-to-v0.8.3.md) | `superseded`（adr-guard の版は [ADR 0008](adr/0008-update-adr-guard-to-v0.10.0.md)、未実装の ADR のステータスの書き方は [ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md)） | adr-guard を v0.8.3 に上げる |
 | [ADR 0008](adr/0008-update-adr-guard-to-v0.10.0.md) | `superseded`（adr-guard の版は [ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md)） | adr-guard を v0.10.0 に上げる |
-| [ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md) | `accepted` | adr-guard を v0.13.1 に上げ、ADR のステータスの行を新形式に移す |
+| [ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md) | `superseded`（adr-guard のバージョン指定は [ADR 0010](adr/0010-update-adr-guard-to-v0.14.0.md)） | adr-guard を v0.13.1 に上げ、ADR のステータスの行を新形式に移す |
+| [ADR 0010](adr/0010-update-adr-guard-to-v0.14.0.md) | `accepted` | adr-guard を v0.14.0 に更新する |
 
 ## 配布物
 
@@ -168,7 +169,7 @@ AquaSKK は `(concat "...")` を評価しないので、UTF-8 版の `/` か `;`
 - 後の ADR が一部を変えた ADR は、ステータスを `superseded [{"part":"<部分名>","by":["docs/adr/<後の ADR>.md"]}]` にする。部分名は、変えられた部分の名前である。修正の関係は `adr-guard trace` でたどれる
 - 一度コミットした ADR は、ステータスの行とリンクを除いて変更しない。仕様を変える場合は新しい ADR を作る
 - ADR を破棄する場合は、ステータスを `discarded` にし、理由をこの文書に書く
-- [adr-guard](https://github.com/tett23/adr-guard) で、git の pre-commit hook（`.githooks/pre-commit`）と CI（`adr` ジョブ）の二か所で強制する。CI は `tett23/adr-guard@v0.13.1` を使う（[ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md)）
+- [adr-guard](https://github.com/tett23/adr-guard) で、git の pre-commit hook（`.githooks/pre-commit`）と CI（`adr` ジョブ）の二か所で強制する。CI は `tett23/adr-guard@v0.14.0` を使う（[ADR 0010](adr/0010-update-adr-guard-to-v0.14.0.md)）
 - pre-commit hook と CI は、ステータスの行の状態遷移を検査する。許されない遷移（新しい ADR を `accepted` で足すなど）は、`--allow-status` を付けても通らない（[ADR 0009](adr/0009-update-adr-guard-to-v0.13.1.md)）
 - CI（`adr` ジョブ）は、同じディレクトリで ADR の番号が重複していないことも検査する（`adr-guard check-numbers`、[ADR 0008](adr/0008-update-adr-guard-to-v0.10.0.md)）
 - `ADR NNNN` の直前の語は、`/` や `-` を含むと修飾子（ADR のディレクトリやモジュール）として読まれ、対象が無いと検査に落ちる。ほかのリポジトリの ADR を参照するときは、修飾子ごと外部リンクのテキストに入れる（[ADR 0008](adr/0008-update-adr-guard-to-v0.10.0.md)）
